@@ -449,6 +449,9 @@ impl Desktop {
 		let retry = self
 			.pending_account_save
 			.clone()
+			// `SessionSecret` is deliberately not `Clone`; re-validate the exposed token
+			// instead of duplicating it.
+			.and_then(|secret| SessionSecret::from_owner_input(secret.expose().to_owned()).ok())
 			.filter(|_| self.restore_retries < RESTORE_RETRIES);
 		let Some(secret) = retry else {
 			self.restore_retries = 0;
@@ -462,7 +465,7 @@ impl Desktop {
 		};
 		self.restore_retries += 1;
 		let save = self.pending_save.is_some();
-		self.connect((*secret).clone(), save, ctx);
+		self.connect(secret, save, ctx);
 	}
 	/// Restore screen for returning accounts: no sign-in controls, just the stage,
 	/// an indeterminate bar and a way out to the welcome screen.
