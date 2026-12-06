@@ -72,7 +72,30 @@ jobs:
         run: choco install nsis --no-progress -y
 
       - name: Build installer
-        run: cargo xtask package
+        shell: pwsh
+        run: |
+          # The job log needs an authenticated session; the check annotations do
+          # not. Report the first compiler error and the tail as annotations so a
+          # red build explains itself from the public API.
+          $env:CARGO_TERM_COLOR = 'never'
+          cargo xtask package 2>&1 | Tee-Object -FilePath build.log
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          $lines = @(Get-Content build.log)
+          $first = -1
+          for ($i = 0; $i -lt $lines.Count; $i++) {
+            if ($lines[$i] -match '^error(\[|:)') { $first = $i; break }
+          }
+          $blocks = @()
+          if ($first -ge 0) {
+            $end = [Math]::Min($first + 15, $lines.Count - 1)
+            $blocks += (($lines[$first..$end]) -join "`n")
+          }
+          $blocks += (($lines | Select-Object -Last 15) -join "`n")
+          foreach ($block in $blocks) {
+            $message = $block.Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A')
+            Write-Output "::error::$message"
+          }
+          exit 1
 
       - name: Pack update archive
         shell: pwsh

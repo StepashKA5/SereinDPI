@@ -20,19 +20,36 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download latest Flowseal release
+      # The client launches `bin\winws.exe` and `tools/gen-strategies.ps1` parses the
+      # 1.x `.bat` layout. Flowseal 2.x replaced both: `winws2.exe`, `lua\` init
+      # scripts and different strategy files. Until the client drives winws2, take
+      # the newest release that still ships the 1.x layout instead of failing the
+      # whole refresh on the first archive without `winws.exe`.
+      - name: Download latest Flowseal release with the winws 1.x layout
         shell: pwsh
         run: |
-          $release = Invoke-RestMethod https://api.github.com/repos/Flowseal/zapret-discord-youtube/releases/latest
-          $asset = $release.assets | Where-Object { $_.name -like '*.zip' } | Select-Object -First 1
-          if (-not $asset) { throw 'no zip asset in the latest release' }
-          $zip = Join-Path $env:RUNNER_TEMP 'zapret.zip'
-          Invoke-WebRequest $asset.browser_download_url -OutFile $zip
-          Expand-Archive $zip -DestinationPath (Join-Path $env:RUNNER_TEMP 'zapret') -Force
-          $root = Get-ChildItem (Join-Path $env:RUNNER_TEMP 'zapret') -Directory | Select-Object -First 1
-          $dir = if ($root) { $root.FullName } else { Join-Path $env:RUNNER_TEMP 'zapret' }
-          if (-not (Test-Path (Join-Path $dir 'bin\winws.exe'))) { throw "winws.exe not found in $dir" }
-          "ZAPRET_DIR=$dir" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $releases = Invoke-RestMethod 'https://api.github.com/repos/Flowseal/zapret-discord-youtube/releases?per_page=10'
+          $picked = $null
+          foreach ($release in $releases) {
+            if ($release.prerelease -or $release.draft) { continue }
+            $asset = $release.assets | Where-Object { $_.name -like '*.zip' } | Select-Object -First 1
+            if (-not $asset) { continue }
+            $zip = Join-Path $env:RUNNER_TEMP 'zapret.zip'
+            $extract = Join-Path $env:RUNNER_TEMP 'zapret'
+            Remove-Item $extract -Recurse -Force -ErrorAction SilentlyContinue
+            Invoke-WebRequest $asset.browser_download_url -OutFile $zip
+            Expand-Archive $zip -DestinationPath $extract -Force
+            $root = Get-ChildItem $extract -Directory | Select-Object -First 1
+            $dir = if ($root) { $root.FullName } else { $extract }
+            if (Test-Path (Join-Path $dir 'bin\winws.exe')) {
+              Write-Host "using $($release.tag_name)"
+              $picked = $dir
+              break
+            }
+            Write-Host "$($release.tag_name) has no bin\winws.exe (2.x ships winws2 + Lua); trying an older release"
+          }
+          if (-not $picked) { throw 'no Flowseal release in the last 10 ships bin\winws.exe' }
+          "ZAPRET_DIR=$picked" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Regenerate strategy catalog
         shell: pwsh
