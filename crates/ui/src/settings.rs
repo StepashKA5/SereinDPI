@@ -42,7 +42,7 @@ enum Page {
 }
 impl Page {
 	/// Every page in sidebar order; the narrow-window page picker lists them the same way.
-	const ALL: [Self; 16] = [
+	const ALL: [Self; 17] = [
 		Self::Account,
 		Self::Profile,
 		Self::MessagingPermissions,
