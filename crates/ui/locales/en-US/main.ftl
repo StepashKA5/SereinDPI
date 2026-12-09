@@ -953,6 +953,8 @@ emoji-picker-show-insert-an-emoji = Insert an emoji
 emoji-picker-show-reaction-add-reaction = Add reaction
 # Context: show
 emoji-picker-show-send-a-gif = Send a GIF
+# Context: show
+emoji-picker-show-send-a-sticker = Send a sticker
 # Context: unicode_button_with
 emoji-picker-unicode-button-with-choose-emoji = Choose emoji
 # Context: unicode_button_with
@@ -5555,3 +5557,18 @@ stage-accept-invite = Accept & Speak
 stage-decline-invite = Decline
 # Context: stage
 stage-audience-more = +{ $count } more
+
+guild-tag-loading = Loading server info…
+guild-tag-open-server = Open server
+guild-tag-retry = Retry
+guild-tag-online = { $count } online
+guild-tag-members = Members: { $count }
+guild-tag-close = Close server info
+guild-tag-click-hint = Click to view server info
+guild-tag-error-unavailable = Server info is unavailable for this tag.
+guild-tag-error-disconnected = Server info is unavailable while disconnected.
+guild-tag-error-invalid = Server info response was invalid or too large.
+guild-tag-error-capacity = Server info request or response exceeded safe capacity.
+guild-tag-error-forbidden = Permission denied.
+guild-tag-error-rate-limited = Rate limited. Wait a moment and try again.
+guild-tag-error-network = Connection failed.

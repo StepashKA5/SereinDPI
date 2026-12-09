@@ -951,6 +951,8 @@ emoji-picker-show-insert-an-emoji = Chèn biểu tượng cảm xúc
 emoji-picker-show-reaction-add-reaction = Thêm phản ứng
 # Context: show
 emoji-picker-show-send-a-gif = Gửi ảnh GIF
+# Context: show
+emoji-picker-show-send-a-sticker = Gửi một nhãn dán
 # Context: unicode_button_with
 emoji-picker-unicode-button-with-choose-emoji = Chọn biểu tượng cảm xúc
 # Context: unicode_button_with
@@ -5524,3 +5526,18 @@ stage-accept-invite = Chấp nhận và phát biểu
 stage-decline-invite = Từ chối
 # Context: stage
 stage-audience-more = +{ $count } người khác
+
+guild-tag-loading = Đang tải thông tin máy chủ…
+guild-tag-open-server = Mở máy chủ
+guild-tag-retry = Thử lại
+guild-tag-online = { $count } trực tuyến
+guild-tag-members = Thành viên: { $count }
+guild-tag-close = Đóng thông tin máy chủ
+guild-tag-click-hint = Nhấp để xem thông tin máy chủ
+guild-tag-error-unavailable = Thông tin máy chủ không khả dụng cho thẻ này.
+guild-tag-error-disconnected = Thông tin máy chủ không khả dụng khi bị ngắt kết nối.
+guild-tag-error-invalid = Phản hồi thông tin máy chủ không hợp lệ hoặc quá lớn.
+guild-tag-error-capacity = Yêu cầu hoặc phản hồi thông tin máy chủ vượt quá giới hạn an toàn.
+guild-tag-error-forbidden = Không có quyền truy cập.
+guild-tag-error-rate-limited = Đã vượt quá giới hạn tốc độ. Vui lòng đợi một lát rồi thử lại.
+guild-tag-error-network = Kết nối thất bại.

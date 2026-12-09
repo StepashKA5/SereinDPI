@@ -941,6 +941,8 @@ emoji-picker-show-insert-an-emoji = Bir emoji ekleyin
 emoji-picker-show-reaction-add-reaction = Tepki ekle
 # Context: show
 emoji-picker-show-send-a-gif = GIF gönder
+# Context: show
+emoji-picker-show-send-a-sticker = Çıkartma gönder
 # Context: unicode_button_with
 emoji-picker-unicode-button-with-choose-emoji = Emojiyi seç
 # Context: unicode_button_with
@@ -5449,3 +5451,18 @@ stage-accept-invite = Kabul Et ve Konuş
 stage-decline-invite = Reddet
 # Context: stage
 stage-audience-more = +{ $count } kişi daha
+
+guild-tag-loading = Sunucu bilgileri yükleniyor…
+guild-tag-open-server = Sunucuyu aç
+guild-tag-retry = Yeniden dene
+guild-tag-online = { $count } çevrimiçi
+guild-tag-members = Üyeler: { $count }
+guild-tag-close = Sunucu bilgilerini kapat
+guild-tag-click-hint = Sunucu bilgilerini görmek için tıklayın
+guild-tag-error-unavailable = Bu etiket için sunucu bilgileri kullanılamıyor.
+guild-tag-error-disconnected = Bağlantı kesikken sunucu bilgileri kullanılamıyor.
+guild-tag-error-invalid = Sunucu bilgisi yanıtı geçersiz veya çok büyük.
+guild-tag-error-capacity = Sunucu bilgisi isteği veya yanıtı güvenli kapasiteyi aştı.
+guild-tag-error-forbidden = İzin reddedildi.
+guild-tag-error-rate-limited = Hız sınırına ulaşıldı. Biraz bekleyip yeniden deneyin.
+guild-tag-error-network = Bağlantı başarısız oldu.

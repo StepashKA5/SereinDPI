@@ -940,6 +940,8 @@ emoji-picker-show-insert-an-emoji = Insérer un emoji
 emoji-picker-show-reaction-add-reaction = Ajouter une réaction
 # Context: show
 emoji-picker-show-send-a-gif = Envoyer un GIF
+# Context: show
+emoji-picker-show-send-a-sticker = Envoyer un sticker
 # Context: unicode_button_with
 emoji-picker-unicode-button-with-choose-emoji = Choisissez des emoji
 # Context: unicode_button_with
@@ -5471,3 +5473,18 @@ stage-accept-invite = Accepter et parler
 stage-decline-invite = Refuser
 # Context: stage
 stage-audience-more = +{ $count } autres
+
+guild-tag-loading = Chargement des informations du serveur…
+guild-tag-open-server = Ouvrir le serveur
+guild-tag-retry = Réessayer
+guild-tag-online = { $count } en ligne
+guild-tag-members = Membres : { $count }
+guild-tag-close = Fermer les informations du serveur
+guild-tag-click-hint = Cliquez pour afficher les informations du serveur
+guild-tag-error-unavailable = Les informations du serveur ne sont pas disponibles pour cette étiquette.
+guild-tag-error-disconnected = Les informations du serveur ne sont pas disponibles hors ligne.
+guild-tag-error-invalid = La réponse d'informations du serveur est invalide ou trop volumineuse.
+guild-tag-error-capacity = La requête ou la réponse d'informations du serveur a dépassé la capacité sûre.
+guild-tag-error-forbidden = Autorisation refusée.
+guild-tag-error-rate-limited = Limite de requêtes atteinte. Patientez un instant puis réessayez.
+guild-tag-error-network = Échec de la connexion.
